@@ -1,0 +1,70 @@
+{
+  "N-gram (k=2)": {
+    "model_type": "N-gram",
+    "context_size": 2,
+    "train_ppl": 40.439740048122616,
+    "valid_ppl": 54.08227560868512,
+    "test_ppl": 54.79446503933557,
+    "prep_time_s": 13.694950819015503,
+    "epoch_time_s": 221.2352515856425,
+    "total_train_time_s": 689.8684129714966,
+    "eval_time_s": 8.76815676689148,
+    "params": 20815752,
+    "recovered": false
+  },
+  "N-gram (k=4)": {
+    "model_type": "N-gram",
+    "context_size": 4,
+    "train_ppl": 32.13712429887095,
+    "valid_ppl": 45.08842999105055,
+    "test_ppl": 45.66874351056507,
+    "prep_time_s": 12.043639183044434,
+    "epoch_time_s": 223.42281365394592,
+    "total_train_time_s": 696.4765615463257,
+    "eval_time_s": 8.87124228477478,
+    "params": 20881288,
+    "recovered": false
+  },
+  "LSTM Baseline": {
+    "model_type": "LSTM",
+    "word_dropout": 0.0,
+    "variational_dropout": 0.0,
+    "train_ppl": 23.51266933751434,
+    "valid_ppl": 29.11755855906472,
+    "test_ppl": 29.322549374990395,
+    "prep_time_s": 9.552248239517212,
+    "epoch_time_s": 261.2856396436691,
+    "total_train_time_s": 1093.9205436706543,
+    "eval_time_s": 12.383158206939697,
+    "params": 21145224,
+    "recovered": false
+  },
+  "LSTM + Word Dropout": {
+    "model_type": "LSTM",
+    "word_dropout": 0.1,
+    "variational_dropout": 0.0,
+    "train_ppl": 25.78668083907124,
+    "valid_ppl": 30.79083856808979,
+    "test_ppl": 31.036359969458687,
+    "prep_time_s": 9.552248239517212,
+    "epoch_time_s": 261.28913003206253,
+    "total_train_time_s": 1094.011920928955,
+    "eval_time_s": 12.414807558059692,
+    "params": 21145224,
+    "recovered": false
+  },
+  "LSTM + Variational Dropout": {
+    "model_type": "LSTM",
+    "word_dropout": 0.0,
+    "variational_dropout": 0.2,
+    "train_ppl": 25.990931781540144,
+    "valid_ppl": 30.29861016488434,
+    "test_ppl": 30.498951693195604,
+    "prep_time_s": 9.552248239517212,
+    "epoch_time_s": 260.4498498439789,
+    "total_train_time_s": 1090.6249248981476,
+    "eval_time_s": 12.39876389503479,
+    "params": 21145224,
+    "recovered": false
+  }
+}

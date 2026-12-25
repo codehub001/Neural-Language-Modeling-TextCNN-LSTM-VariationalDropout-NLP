@@ -1,0 +1,38 @@
+name: Notebook & Results CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate notebooks, JSON, and CSV results
+        run: |
+          python -c "
+          import json, csv
+          for nb_path in [
+              'notebooks/01_biomedical_text_classification_litcovid.ipynb',
+              'notebooks/02_neural_ngram_lstm_tinystories.ipynb',
+          ]:
+              with open(nb_path, encoding='utf-8') as f:
+                  nb = json.load(f)
+              assert 'cells' in nb and len(nb['cells']) > 0
+          with open('results/summary.json', encoding='utf-8') as f:
+              s = json.load(f)
+          assert s is not None
+          with open('results/table1_perplexity.csv', encoding='utf-8') as f:
+              rows = list(csv.DictReader(f))
+          assert len(rows) == 5
+          print('All notebooks and result tables validated!')
+          "

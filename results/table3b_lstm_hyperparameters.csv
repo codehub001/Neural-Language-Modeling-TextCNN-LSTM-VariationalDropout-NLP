@@ -1,0 +1,8 @@
+Configuration,Embedding Dim,Hidden Dim,Learning Rate,Batch Size,Word Dropout,Variational Dropout,"Best Val PPL (2 ep, 1k valid)",Time (s)
+"Reference (E=128, H=256)",128,256,0.001,32,0.0,0.0,60.42,264.8
+"Smaller Capacity (E=64, H=128)",64,128,0.001,32,0.0,0.0,96.7,167.7
+Larger Hidden (H=512),128,512,0.001,32,0.0,0.0,44.45,489.8
+Higher LR (lr=3e-3),128,256,0.003,32,0.0,0.0,39.37,265.1
+Smaller Batch (B=16),128,256,0.001,16,0.0,0.0,50.14,272.4
+Word Dropout p=0.3,128,256,0.001,32,0.3,0.0,73.29,264.7
+Variational Dropout p=0.4,128,256,0.001,32,0.0,0.4,75.41,263.2

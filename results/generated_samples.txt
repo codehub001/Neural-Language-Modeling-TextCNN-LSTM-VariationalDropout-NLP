@@ -1,0 +1,15 @@
+[N-gram (k=2)]
+Once upon a time there was a little girl named Lily. She loved to play with his friends. One day, a little girl named Lily. She loved to play with his friends. One day, a little girl named Lily. She loved to play with his friends. One day, a little girl named Lily. She
+
+[N-gram (k=4)]
+Once upon a time there was a little girl named Lily. She loved to play with her toys and run around outside. One day, she saw a big tree with a big smile on his face. He was so happy and thanked the old man and the little girl was so happy and thanked
+
+[LSTM Baseline]
+Once upon a time there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big tree with a big red ball. She wanted to play with her toys and make her feel better. She put the ball in her pocket and started to play
+
+[LSTM + Word Dropout]
+Once upon a time there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big tree with a big red ball. She wanted to play with her toys and make her feel better. She asked her mom if she could play with her toys
+
+[LSTM + Variational Dropout]
+Once upon a time there was a little girl named Lily. She loved to play outside in the park. One day, she saw a big tree with a big red ball. She wanted to play with her toys and make a big mess. She wanted to play with her toys and make a big
+

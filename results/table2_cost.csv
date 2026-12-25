@@ -1,0 +1,6 @@
+Model,Preproc Time (s),Avg Time / Epoch (s),Total Train Time (s),Test Eval Time (s)
+N-gram (k=2),13.69,221.24,689.87,8.77
+N-gram (k=4),12.04,223.42,696.48,8.87
+LSTM Baseline,9.55,261.29,1093.92,12.38
+LSTM + Word Dropout,9.55,261.29,1094.01,12.41
+LSTM + Variational Dropout,9.55,260.45,1090.62,12.4

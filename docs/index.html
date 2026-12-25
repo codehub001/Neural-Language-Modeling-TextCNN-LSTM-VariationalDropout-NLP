@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep Learning for NLP — Neural LM, TextCNN & Word2Vec (Université Paris-Saclay)</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #121826;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent2: #f472b6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 0.75rem; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 840px; }
+    .actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+    }
+    .btn.primary { background: var(--accent); color: #082f49; border-color: var(--accent); }
+    h2 { font-size: 1.45rem; margin: 2.2rem 0 1rem; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .card h3 { font-size: 1.02rem; margin-bottom: 0.45rem; color: var(--accent2); }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.75rem; text-align: left; }
+    th { background: var(--card); color: var(--accent); }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="assets/paris_saclay_logo.svg" alt="Université Paris-Saclay" style="height:56px; margin-bottom:1rem; background:#fff; padding:6px 12px; border-radius:8px;" />
+      <br />
+      <span class="badge">Université Paris-Saclay · M2 DKAI · Deep Learning for NLP · Supervised by Prof. Nona Naderi</span>
+      <h1>Neural Language Modeling, TextCNN &amp; Distributed Word Representations</h1>
+      <p class="subtitle">
+        A three-milestone PyTorch &amp; theoretical NLP portfolio covering multi-label biomedical classification (LitCovid),
+        autoregressive LSTM vs. N-gram language modeling with variational dropout (TinyStories), and Mikolov et al. (2013) word embeddings.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="papers/Report_Neural_Language_Modeling.pdf" target="_blank">Technical Report (PDF)</a>
+        <a class="btn" href="presentation.html" target="_blank">Interactive Word2Vec Presentation</a>
+        <a class="btn" href="papers/Mikolov_2013_Word2Vec_Reference.pdf" target="_blank">Mikolov et al. (2013) Paper</a>
+      </div>
+    </header>
+
+    <h2>Three Technical Milestones</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Biomedical TextCNN (LitCovid)</h3>
+        <p>Multi-label 7-topic classification comparing mean-pooled CBOW vs. multi-kernel TextCNN (<code>[2,3,5]</code>) with <code>BCEWithLogitsLoss</code>.</p>
+      </div>
+      <div class="card">
+        <h3>2. Neural N-gram vs. LSTM (TinyStories)</h3>
+        <p>53,896-token vocabulary; LSTM Baseline achieves <strong>29.32 Test PPL</strong> (<strong>35.8%</strong> lower than N-gram k=4) with Word &amp; Variational Dropout ablations.</p>
+      </div>
+      <div class="card">
+        <h3>3. Word2Vec Compositionality</h3>
+        <p>Complexity &amp; geometric analysis of CBOW &amp; Skip-gram (Huffman Hierarchical Softmax) with interactive presentation.</p>
+      </div>
+    </div>
+
+    <h2>TinyStories Perplexity Benchmark</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Parameters</th>
+          <th>Train PPL</th>
+          <th>Valid PPL</th>
+          <th>Test PPL</th>
+          <th>Time / Epoch (s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>N-gram (k=2)</td><td>20,815,752</td><td>40.44</td><td>54.08</td><td>54.79</td><td>221.2</td></tr>
+        <tr><td>N-gram (k=4)</td><td>20,881,288</td><td>32.14</td><td>45.09</td><td>45.67</td><td>223.4</td></tr>
+        <tr><td><strong>LSTM Baseline</strong></td><td>21,145,224</td><td>23.51</td><td><strong>29.12</strong></td><td><strong>29.32</strong></td><td>261.3</td></tr>
+        <tr><td>LSTM + Word Dropout (p=0.1)</td><td>21,145,224</td><td>25.79</td><td>30.79</td><td>31.04</td><td>261.3</td></tr>
+        <tr><td>LSTM + Variational Dropout (p=0.2)</td><td>21,145,224</td><td>25.99</td><td>30.30</td><td>30.50</td><td>260.4</td></tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <p><strong>Author:</strong> Md Modassir Ali · Université Paris-Saclay (M2 DKAI) · Supervised by <strong>Prof. Nona Naderi</strong>.</p>
+    </footer>
+  </div>
+</body>
+</html>

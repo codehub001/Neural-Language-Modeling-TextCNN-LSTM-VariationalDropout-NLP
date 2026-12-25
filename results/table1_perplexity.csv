@@ -1,0 +1,6 @@
+Model,Parameters,Train PPL,Valid PPL,Test PPL,Valid - Train Gap
+N-gram (k=2),"20,815,752",40.44,54.08,54.79,13.64
+N-gram (k=4),"20,881,288",32.14,45.09,45.67,12.95
+LSTM Baseline,"21,145,224",23.51,29.12,29.32,5.6
+LSTM + Word Dropout,"21,145,224",25.79,30.79,31.04,5.0
+LSTM + Variational Dropout,"21,145,224",25.99,30.3,30.5,4.31
